@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodywise Guide</title>
+<meta name="claude:search" content="Bodywise Guide helps a new Be Bodywise customer pick a product type to start with, then shows where they are on a day-by-day waiting track so they know whether it is too early, time to check, or time to decide. Plain quiz-and-tracker look with a coloured timeline.">
+<style>
+:root{--bg:#f1f3f8;--ink:#161d3a;--mute:#5d6485;--line:#cfd4e4;--pink:#d6336c;--pinkink:#fff;--early:#dfe5f6;--check:#cdeedd;--decide:#ffdcc7;--box:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142a;--ink:#eceffc;--mute:#a4abcc;--line:#2c3359;--pink:#ff7aa8;--pinkink:#2a0b18;--early:#232c54;--check:#17402f;--decide:#4a2b17;--box:#181e3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10142a;--ink:#eceffc;--mute:#a4abcc;--line:#2c3359;--pink:#ff7aa8;--pinkink:#2a0b18;--early:#232c54;--check:#17402f;--decide:#4a2b17;--box:#181e3b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:32px 18px 56px}
+h1{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 10px}
+h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:26px 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:1.1rem;color:var(--mute);max-width:46ch}
+.nav{display:flex;gap:22px;margin:26px 0 6px}
+.nav button{font:inherit;font-weight:700;background:none;border:none;padding:6px 0;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
+.nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pink)}
+button:focus-visible,input:focus-visible+span,select:focus-visible,input[type=number]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.q{margin:22px 0 0;border:0;padding:0}
+.q legend{font-weight:700;padding:0;margin-bottom:9px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch input{position:absolute;opacity:0}
+.ch span{display:inline-block;padding:9px 14px;border:2px solid var(--line);border-radius:6px;background:var(--box);cursor:pointer;font-weight:600}
+.ch input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.go{margin-top:26px;font:inherit;font-weight:800;background:var(--pink);color:var(--pinkink);border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
+select,input[type=number]{font:inherit;font-weight:600;padding:10px;border:2px solid var(--line);border-radius:6px;background:var(--box);color:var(--ink);width:100%;max-width:300px}
+.out{margin-top:30px;padding-top:6px;border-top:3px solid var(--ink)}
+.big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:14px 0 10px}
+.safe{background:var(--decide);padding:12px 14px;border-radius:6px;margin:14px 0}
+.track{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:16px 0 0;position:relative}
+.track div{display:flex;align-items:center;padding-left:8px;font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.pin{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--ink);border-radius:2px}
+.pinl{position:relative;height:22px;margin-bottom:4px;font-size:.8rem;font-weight:800}
+.hide{display:none}
+.fine{font-size:.85rem;color:var(--mute)}
+footer{margin-top:40px;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Bodywise Guide</h1>
+<p class="lead">Which product should I start with, and is it working yet? Two questions, answered in a minute.</p>
+
+<div class="nav" role="tablist">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1">What should I buy?</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">Is it working yet?</button>
+</div>
+
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<fieldset class="q"><legend>What bothers you most?</legend>
+<div class="ch">
+<label><input type="radio" name="c" value="face" checked><span>Acne or oily face</span></label>
+<label><input type="radio" name="c" value="body"><span>Body skin</span></label>
+<label><input type="radio" name="c" value="dry"><span>Dry skin</span></label>
+<label><input type="radio" name="c" value="arm"><span>Underarms</span></label>
+<label><input type="radio" name="c" value="hair"><span>Hair growth</span></label>
+</div></fieldset>
+<fieldset class="q"><legend>Does your skin react easily?</legend>
+<div class="ch">
+<label><input type="radio" name="s" value="yes"><span>Yes</span></label>
+<label><input type="radio" name="s" value="no" checked><span>No</span></label>
+<label><input type="radio" name="s" value="idk"><span>Not sure</span></label>
+</div></fieldset>
+<fieldset class="q"><legend>How many products will you actually use?</legend>
+<div class="ch">
+<label><input type="radio" name="r" value="one" checked><span>One</span></label>
+<label><input type="radio" name="r" value="two"><span>Two</span></label>
+</div></fieldset>
+<button class="go" id="suggest">Show what to start with</button>
+<div id="out1" class="out hide" aria-live="polite"></div>
+</section>
+
+<section id="p2" class="hide" role="tabpanel" aria-labelledby="t2">
+<fieldset class="q"><legend>Which product are you using?</legend>
+<select id="prod" aria-label="Product">
+<option value="face">Face wash</option><option value="body">Body wash</option><option value="moist">Moisturizer</option><option value="arm">Arm roll-on</option><option value="hair">Hair growth serum</option>
+</select></fieldset>
+<fieldset class="q"><legend>Days since you started</legend>
+<input type="number" id="days" min="0" max="365" value="10" aria-label="Days used"></fieldset>
+<fieldset class="q"><legend>Any redness, burning, itching or swelling?</legend>
+<div class="ch">
+<label><input type="radio" name="i" value="yes"><span>Yes</span></label>
+<label><input type="radio" name="i" value="no" checked><span>No</span></label>
+</div></fieldset>
+<button class="go" id="check">Show where I am</button>
+<div id="out2" class="out hide" aria-live="polite"></div>
+</section>
+
+<footer>General guidance only. It is not medical advice and not Be Bodywise’s official claims. Check the product label and website for what the brand says, and see a doctor if a skin problem is serious or getting worse.</footer>
+</main>
+<script>
+var D={
+face:{n:"Face wash",w:"4 to 8 weeks",a:28,b:56,why:"Acne and oily skin need a steady cleansing habit, and skin takes weeks to show a real change."},
+body:{n:"Body wash",w:"2 to 4 weeks",a:14,b:28,why:"You use it in every shower, so it is the easiest product to stay consistent with."},
+moist:{n:"Moisturizer",w:"a few days to 2 weeks",a:7,b:14,why:"Dryness is something you can feel quickly, so you will know soon if it suits you."},
+arm:{n:"Arm roll-on",w:"3 to 6 weeks",a:21,b:42,why:"Underarm changes are slow, so daily use matters more than switching products."},
+hair:{n:"Hair growth serum",w:"3 to 4 months",a:90,b:120,why:"Hair grows slowly. Any serum needs months of regular use before you can judge it."}};
+var M={face:"face",body:"body",dry:"moist",arm:"arm",hair:"hair"};
+function v(n){return document.querySelector('input[name="'+n+'"]:checked').value}
+function put(id,h){var e=document.getElementById(id);e.innerHTML=h;e.classList.remove("hide")}
+document.getElementById("suggest").onclick=function(){
+var c=v("c"),s=v("s"),r=v("r"),p=D[M[c]],h="<div class='big'>Start with "+p.n.toLowerCase()+".</div><p>"+p.why+"</p><p><b>Give it "+p.w+"</b> of regular use before you decide.</p>";
+if(r==="two"&&c!=="hair"&&c!=="dry")h+="<p>Add a moisturizer only after the first product has settled for about a week. That way you know which one is doing what.</p>";
+else h+="<p>One product at a time makes it clear what is working.</p>";
+if(s!=="no")h+="<div class='safe'><b>Because your skin may react:</b> test a small amount on your inner arm and wait 24 hours. Start with just this one product, and read the ingredient list for anything that has bothered you before.</div>";
+h+="<p class='fine'>After a few days, use “Is it working yet?” to see where you are.</p>";
+put("out1",h)};
+document.getElementById("check").onclick=function(){
+var p=D[document.getElementById("prod").value],d=parseInt(document.getElementById("days").value,10),i=v("i");
+if(isNaN(d)||d<0){put("out2","<p>Enter the number of days since you started.</p>");return}
+if(i==="yes"){put("out2","<div class='big'>Stop using it for now.</div><div class='safe'>Redness, burning, itching or swelling are signs to stop. Rinse the area with plain water. If it does not settle, or it is strong, see a doctor. Do not wait for the timeline below.</div>");return}
+var t=Math.round(p.b*1.5),pa=p.a/t*100,pb=(p.b-p.a)/t*100,pc=100-pa-pb,x=Math.min(98,d/t*100),h="";
+if(d<p.a)h="<div class='big'>Day "+d+": too early to judge.</div><p>For "+p.n.toLowerCase()+", people usually wait "+p.w+". No big change yet is normal. Keep using it the same way every day.</p>";
+else if(d<=p.b)h="<div class='big'>Day "+d+": a good time to check.</div><p>You are inside the usual window of "+p.w+". Compare with how it looked on day 1. Even a small change is a reason to keep going a few more weeks.</p>";
+else h="<div class='big'>Day "+d+": time to decide.</div><p>You are past the usual "+p.w+". If you used it every day and see nothing, talk to Be Bodywise support or a skin specialist before buying again. If you skipped days, try two strict weeks first.</p>";
+h+="<div class='pinl'><span style='position:absolute;left:"+x+"%;transform:translateX(-"+(x>85?100:x<8?0:50)+"%)'>You are here</span></div>";
+h+="<div class='track'><div style='width:"+pa+"%;background:var(--early)'>Too early</div><div style='width:"+pb+"%;background:var(--check)'>Check</div><div style='width:"+pc+"%;background:var(--decide)'>Decide</div><span class='pin' style='left:"+x+"%'></span></div>";
+put("out2",h)};
+var T=[["t1","p1"],["t2","p2"]];
+T.forEach(function(a){document.getElementById(a[0]).onclick=function(){T.forEach(function(b){document.getElementById(b[0]).setAttribute("aria-selected",b[0]===a[0]);document.getElementById(b[1]).classList.toggle("hide",b[0]!==a[0])})}});
+</script>
+</body>
+</html>
